@@ -45,6 +45,16 @@ When working on this codebase, always:
    district a panorama resolved to
 4. Use existing patterns and libraries already present in the codebase
 5. Highlight any configuration file changes for manual processing
+6. Ship by committing and pushing to `main`: Vercel deploys it to production.
+   Never run `vercel deploy` or `vercel --prod`; use the `vercel` CLI only for
+   read-only work (`logs`, `inspect`, `projects ls`)
+7. Keep the providers and stack (Vercel, Upstash, Neon, Mapillary, Next.js,
+   plain JS). Architecture changes on that stack are fine; report anything that
+   could cost money (a paid service, a plan upgrade, a provider swap) instead of
+   doing it
+8. The panorama CDN URL may let a client derive the Mapillary image id, and
+   with it the answer, before guessing. The owner accepts this risk: do not
+   change image-URL handling for it or list it as a new review finding
 
 <!-- BEGIN:nextjs-agent-rules -->
 
