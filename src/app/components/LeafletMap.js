@@ -10,10 +10,6 @@ import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import { getTileConfig } from '../../lib/map-tiles';
 
-// A static image import is a {src} object under webpack but a bare URL string
-// under Turbopack dev; Leaflet needs the string either way.
-const imageUrl = (image) => (typeof image === 'string' ? image : image.src);
-
 /**
  * Frame the map on a bbox when there is one, else on a centre and zoom.
  * @param {L.Map} map
@@ -72,9 +68,9 @@ export default function LeafletMap({
       // Fix default marker icons issue
       delete L.Icon.Default.prototype._getIconUrl;
       L.Icon.Default.mergeOptions({
-        iconRetinaUrl: imageUrl(markerIcon2x),
-        iconUrl: imageUrl(markerIcon),
-        shadowUrl: imageUrl(markerShadow),
+        iconRetinaUrl: markerIcon2x.src,
+        iconUrl: markerIcon.src,
+        shadowUrl: markerShadow.src,
       });
 
       const map = L.map(mapRef.current, { zoomControl: false });
