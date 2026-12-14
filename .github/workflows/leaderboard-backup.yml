@@ -15,8 +15,8 @@ name: Leaderboard backup
 
 on:
   schedule:
-    # GitHub cron runs in UTC: Sunday 17:00 UTC is Monday 00:00 in Vietnam.
-    - cron: '0 17 * * 0'
+    # Weekly on Monday at 00:00 UTC (07:00 in Vietnam).
+    - cron: '0 0 * * 1'
   workflow_dispatch:
 
 permissions:
