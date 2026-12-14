@@ -16,6 +16,8 @@ name: Leaderboard backup
 on:
   schedule:
     # Weekly on Monday at 00:00 UTC (07:00 in Vietnam).
+    # GitHub starts scheduled runs late under load, often by hours around
+    # 00:00 UTC, and may drop one; nothing here depends on the exact time.
     - cron: '0 0 * * 1'
   workflow_dispatch:
 
